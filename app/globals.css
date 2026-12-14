@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== BASE ===== */
+@layer base {
+  :root {
+    --color-paddy-green: #143628;
+    --color-mill-charcoal: #121C18;
+    --color-golden-husk: #D97706;
+    --color-warm-husk: #E5A93B;
+    --color-rice-white: #F7F1E3;
+    --color-stone-neutral: #EFE6D0;
+    --color-industrial-border: #D6C7A3;
+    --color-machine-steel: #4B554E;
+    --color-charcoal: #1B221E;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-rice-white text-charcoal font-sans;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-heading font-bold text-charcoal leading-tight;
+  }
+
+  h1 { @apply text-2xl md:text-4xl; }
+  h2 { @apply text-xl md:text-3xl; }
+  h3 { @apply text-lg md:text-2xl; }
+  h4 { @apply text-base md:text-xl; }
+
+  p { @apply text-charcoal; }
+
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-2 outline-offset-2 outline-golden-husk;
+  }
+}
+
+/* ===== COMPONENTS ===== */
+@layer components {
+  /* Buttons — sharp-to-slightly-rounded 6px corners */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] font-bold text-base
+           bg-golden-husk text-white min-h-[44px] transition-all duration-200
+           hover:bg-golden-husk-dark active:scale-95 cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] font-bold text-base
+           bg-transparent border-[1.5px] border-paddy-green text-paddy-green min-h-[44px] transition-all duration-200
+           hover:bg-paddy-green hover:text-white active:scale-95 cursor-pointer;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] font-bold text-base
+           bg-whatsapp-green text-white min-h-[44px] transition-all duration-200
+           hover:bg-whatsapp-green-dark active:scale-95 cursor-pointer;
+  }
+
+  .btn-call {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] font-bold text-base
+           bg-golden-husk text-white min-h-[44px] transition-all duration-200
+           hover:bg-golden-husk-dark active:scale-95 cursor-pointer;
+  }
+
+  /* Cards — 8px radius with 1px solid #DCD9CE border */
+  .card {
+    @apply bg-stone-neutral rounded-[8px] overflow-hidden border border-industrial-border;
+  }
+
+  /* Section spacing */
+  .section {
+    @apply py-10 md:py-14 px-4 md:px-6;
+  }
+
+  .section-title {
+    @apply text-xl md:text-3xl font-bold text-paddy-green mb-2;
+  }
+
+  .section-subtitle {
+    @apply text-base text-machine-steel mb-6;
+  }
+
+  /* Draft notice */
+  .draft-notice {
+    @apply text-xs bg-yellow-100 text-yellow-800 border border-yellow-300 rounded px-2 py-1 font-mono;
+  }
+
+  /* Placeholder */
+  .placeholder {
+    @apply bg-gray-200 rounded animate-pulse;
+  }
+}
+
+/* ===== UTILITIES ===== */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  /* Mill diagram animations */
+  .grain-brown {
+    fill: #8B6914;
+  }
+  .grain-white {
+    fill: #F5F0E8;
+  }
+
+  /* Scroll-margin for anchor links */
+  .scroll-mt-20 { scroll-margin-top: 5rem; }
+
+  /* Bottom nav clearance on mobile */
+  .pb-nav { padding-bottom: 72px; }
+}
+
+/* ===== MILL DIAGRAM SVG ANIMATIONS ===== */
+
+/* Conveyor belt movement */
+@keyframes conveyorMove {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -40px; }
+}
+
+/* Elevator buckets rising */
+@keyframes bucketRise {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-60px); }
+}
+
+/* Pulley/gear rotation */
+@keyframes rotateCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotateCCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* Sieve vibration */
+@keyframes sieveVibrate {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(-3px) translateY(1px); }
+  75% { transform: translateX(3px) translateY(-1px); }
+}
+
+/* Grain flow */
+@keyframes grainFlow {
+  0% { opacity: 0; transform: translateX(-10px); }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(10px); }
+}
+
+/* Husk blow */
+@keyframes huskBlow {
+  0% { opacity: 0; transform: translateY(0) translateX(0); }
+  50% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-30px) translateX(20px); }
+}
+
+.anim-conveyor {
+  animation: conveyorMove 1.5s linear infinite;
+}
+
+.anim-rotate-cw {
+  animation: rotateCW 2s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.anim-rotate-ccw {
+  animation: rotateCCW 2s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.anim-rotate-cw-fast {
+  animation: rotateCW 1s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.anim-vibrate {
+  animation: sieveVibrate 0.25s ease-in-out infinite;
+}
+
+.anim-grain {
+  animation: grainFlow 2s ease-in-out infinite;
+}
+
+.anim-husk {
+  animation: huskBlow 1.5s ease-out infinite;
+}
+
+/* Pause when prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .anim-conveyor,
+  .anim-rotate-cw,
+  .anim-rotate-ccw,
+  .anim-rotate-cw-fast,
+  .anim-vibrate,
+  .anim-grain,
+  .anim-husk {
+    animation: none !important;
+  }
+}
+
+/* ===== MOBILE BOTTOM NAV ===== */
+.bottom-nav {
+  @apply fixed bottom-0 left-0 right-0 bg-paddy-green border-t-2 border-golden-husk z-50 md:hidden;
+  height: 64px;
+}
+
+/* ===== LANGUAGE SWITCHER ===== */
+.lang-btn {
+  @apply px-3 py-1 text-xs sm:text-sm font-semibold rounded-[6px] transition-colors duration-150;
+}
+.lang-btn.active {
+  @apply bg-golden-husk text-white;
+}
+.lang-btn:not(.active) {
+  @apply text-white hover:bg-white/15;
+}
+
+/* ===== INQUIRY FORM ===== */
+.form-input {
+  @apply w-full px-3.5 py-2.5 rounded-[6px] border border-industrial-border text-charcoal text-base
+         focus:outline-none focus:border-paddy-green bg-white;
+}
+
+.form-label {
+  @apply block text-sm font-semibold text-charcoal mb-1;
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card {
+  @apply card cursor-pointer transition-transform duration-200 hover:-translate-y-1;
+}
+
+/* ===== PROBLEM CARD ===== */
+.problem-card {
+  @apply card p-6 cursor-pointer transition-all duration-200;
+}
+
+/* ===== TIMELINE ===== */
+.timeline-item {
+  @apply relative pl-8 pb-8;
+}
+.timeline-item::before {
+  content: '';
+  @apply absolute left-0 top-2 w-3 h-3 rounded-full bg-golden-husk;
+}
+.timeline-item::after {
+  content: '';
+  @apply absolute left-[5px] top-5 w-0.5 bg-paddy-green/30;
+  bottom: 0;
+}
+.timeline-item:last-child::after {
+  display: none;
+}
+
+/* ===== STICKY CTA BAR ===== */
+.sticky-cta {
+  @apply fixed top-0 left-0 right-0 z-40 bg-paddy-green py-2 px-4
+         flex items-center justify-between gap-2 shadow-md;
+}
+
