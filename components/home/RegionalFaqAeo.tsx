@@ -8,7 +8,7 @@ const FAQS = {
   en: [
     {
       q: 'Which areas does Mr. Rohit Bhalotia serve for rice mill consultation?',
-      a: 'Mr. Rohit Bhalotia (Bhalotia Rice Mill Consultancy) serves rice mills across Gondia, Bhandara, Nagpur, Tumsar, Tirora, Sakoli, Amgaon, and the wider Vidarbha region of Maharashtra.',
+      a: 'With 30 years of experience, Mr. Rohit Bhalotia (Shri Saibaba Trading Company) serves rice mills in Gondia, Bhandara, Nagpur, Vidarbha, and across all of Maharashtra.',
     },
     {
       q: 'What rice mill machinery problems can you help fix?',
@@ -26,7 +26,7 @@ const FAQS = {
   hi: [
     {
       q: 'श्री रोहित भालोटिया किन क्षेत्रों में राइस मिल परामर्श सेवा देते हैं?',
-      a: 'श्री रोहित भालोटिया (भालोटिया राइस मिल कंसल्टेंसी) गोंदिया, भंडारा, नागपुर, तुमसर, तिरोड़ा, साकोली, आमगांव और पूरे विदर्भ क्षेत्र (महाराष्ट्र) की राइस मिलों को सेवा देते हैं।',
+      a: '30 वर्षों के अनुभव के साथ, श्री रोहित भालोटिया (श्री साईबाबा ट्रेडिंग कंपनी) गोंदिया, भंडारा, नागपुर, विदर्भ और पूरे महाराष्ट्र की राइस मिलों को सेवा देते हैं।',
     },
     {
       q: 'आप राइस मिल की किन मशीन समस्याओं को सुलझाने में मदद करते हैं?',
@@ -44,7 +44,7 @@ const FAQS = {
   mr: [
     {
       q: 'श्री रोहित भालोटिया कोणत्या भागात राइस मिल सल्लागार सेवा देतात?',
-      a: 'श्री रोहित भालोटिया (भालोटिया राइस मिल कन्सल्टन्सी) गोंदिया, भंडारा, नागपूर, तुमसर, तिरोडा, साकोली, आमगाव आणि संपूर्ण विदर्भ (महाराष्ट्र) मधील राइस मिलना सेवा देतात.',
+      a: '३० वर्षांच्या अनुभवासह, श्री रोहित भालोटिया (श्री साईबाबा ट्रेडिंग कंपनी) गोंदिया, भंडारा, नागपूर, विदर्भ आणि संपूर्ण महाराष्ट्रातील राइस मिलना सेवा देतात.',
     },
     {
       q: 'राइस मिलमधील कोणत्या मशीन समस्यांवर मार्गदर्शन मिळते?',

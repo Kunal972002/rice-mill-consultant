@@ -3,19 +3,19 @@
 // ============================================================
 
 export const BUSINESS = {
-  name: 'Bhalotia Rice Mill Consultancy',
+  name: 'Shri Saibaba Trading Company',
   consultantName: 'Mr. Rohit Bhalotia',
   title: 'Rice Mill Machinery Consultant',
-  experience: '[XX]',       // e.g. "25"
-  location: 'Gondia, Bhandara & Nagpur (Vidarbha), Maharashtra',
+  experience: '30',
+  location: 'Gondia, Bhandara, Nagpur & Across Maharashtra',
   phone: '+91 93268 12355',
   phoneRaw: '919326812355',
   whatsapp: '919326812355',
-  email: '[EMAIL]',
-  address: '[FULL ADDRESS], Gondia / Bhandara / Nagpur Region, Maharashtra',
-  mapsLink: '[GOOGLE MAPS LINK]',
-  workingHours: '[HOURS]',  // e.g. "Mon–Sat, 8 AM to 7 PM"
-  areasServed: ['Gondia', 'Bhandara', 'Nagpur', 'Tumsar', 'Tirora', 'Sakoli', 'Amgaon', 'Vidarbha'],
+  email: 'shrisaibabatradingcompany123@gmail.com',
+  address: 'Manohar Chowk, Agrawal Complex, Fulchur Tola Rd, beside Agrawal Medical, Gondia, Maharashtra 441601',
+  mapsLink: 'https://www.google.com/maps/search/?api=1&query=Manohar+Chowk,+Agrawal+Complex,+Fulchur+Tola+Rd,+Gondia,+Maharashtra+441601',
+  workingHours: 'Mon–Sat: 10:00 AM – 8:00 PM | Sun: 10:00 AM – 2:00 PM',
+  areasServed: ['Gondia', 'Bhandara', 'Nagpur', 'Vidarbha', 'Across Maharashtra'],
   logoFile: null,           // set to '/images/logo.png' once uploaded
 }
 

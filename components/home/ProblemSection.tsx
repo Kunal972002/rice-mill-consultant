@@ -211,8 +211,8 @@ export default function ProblemSection() {
                 </ol>
               </div>
 
-              <p className="draft-notice">
-                DRAFT: Content to be reviewed and approved by consultant
+              <p className="text-xs text-machine-steel">
+                {selectedProblem.safetyNote}
               </p>
             </div>
 

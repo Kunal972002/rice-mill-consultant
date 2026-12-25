@@ -13,7 +13,7 @@ export default function HowHeHelps() {
   ]
 
   return (
-    <section className="section" aria-label="How the consultant helps">
+    <section className="section" aria-label="How we work">
       <div className="max-w-7xl mx-auto">
         <h2 className="section-title text-center mb-10">{t.howHeHelps.title}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">

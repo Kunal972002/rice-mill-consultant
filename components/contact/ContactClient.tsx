@@ -127,11 +127,15 @@ export default function ContactClient() {
                   Open in Google Maps →
                 </a>
               )}
-              {/* Map embed placeholder */}
-              <div className="mt-3 h-36 bg-rice-white rounded-[6px] flex items-center justify-center border border-industrial-border">
-                <p className="draft-notice text-center px-4">
-                  [MAP PLACEHOLDER: Add Google Maps embed with your location]
-                </p>
+              {/* Embedded Google Map */}
+              <div className="mt-3 h-44 bg-rice-white rounded-[6px] overflow-hidden border border-industrial-border">
+                <iframe
+                  title="Shri Saibaba Trading Company — Gondia Location"
+                  src="https://maps.google.com/maps?q=Manohar%20Chowk%2C%20Agrawal%20Complex%2C%20Fulchur%20Tola%20Rd%2C%20Gondia%2C%20Maharashtra%20441601&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </div>
             </div>
 

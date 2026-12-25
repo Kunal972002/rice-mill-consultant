@@ -22,9 +22,9 @@ const en = {
     mr: 'मराठी',
   },
   hero: {
-    headline: 'Problem in your rice mill? Get the right solution.',
-    subline: '[XX] years of experience in rice mill machinery. Repair guidance, spare parts and new machines.',
-    badge: 'Rice Mill Machinery Consultant',
+    headline: 'Complete Rice Mill Solutions — From Setup to Smooth Running.',
+    subline: '30 years of hands-on machinery expertise by Mr. Rohit Bhalotia. Breakdown troubleshooting, genuine spare parts & new plant guidance across Maharashtra.',
+    badge: 'Shri Saibaba Trading Company · 30 Yrs Experience',
   },
   diagram: {
     title: 'See Your Rice Mill, Part by Part',
@@ -45,13 +45,13 @@ const en = {
   },
   meetConsultant: {
     title: 'Meet the Consultant',
-    intro: '[CONSULTANT NAME] has [XX] years of experience with rice mill machinery across [STATE]. He helps mill owners fix problems, choose the right spare parts and set up new machines.',
-    highlight1: '[PLACEHOLDER: First achievement or area of expertise]',
-    highlight2: '[PLACEHOLDER: Second achievement or area of expertise]',
-    highlight3: '[PLACEHOLDER: Third achievement or area of expertise]',
+    intro: '[CONSULTANT NAME] has [XX] years of experience with rice mill machinery across Maharashtra. He helps mill owners fix problems, choose the right spare parts and set up new machines.',
+    highlight1: 'Helps reduce overall cost of production and running expenses',
+    highlight2: 'Guides preventive upkeep to lower machine maintenance costs',
+    highlight3: 'Supports setting up and tuning lines for different varieties of rice',
   },
   howHeHelps: {
-    title: 'How He Helps',
+    title: 'How We Work',
     step1: 'Tell us the problem',
     step2: 'Discussion or mill visit',
     step3: 'Find the cause',
@@ -92,14 +92,14 @@ const en = {
     },
   },
   about: {
-    title: 'About [CONSULTANT NAME]',
-    story: '[PLACEHOLDER: Consultant\'s story in his own words. Tell about how he got into rice mill work, what drives him, and how he has helped mills across the region. Keep it honest and in simple language. DRAFT — to be written by consultant.]',
+    title: 'About Mr. Rohit Bhalotia',
+    story: 'Thirty years ago, I began by working closely with small local rice millers—helping them solve everyday machinery breakdowns, source reliable spare parts, and adjust their hullers and polishers so their mills could keep running. Standing beside operators on the mill floor taught me what no manual ever covers: how paddy variety, moisture, roller wear, and machine alignment affect every grain. Over the years, working with small mills grew into guiding modern automated rice mills across Gondia, Vidarbha, and Maharashtra. Today, through Shri Saibaba Trading Company, my focus remains practical and straightforward—helping mill owners reduce downtime, minimize broken rice, and steadily improve production and plant efficiency.',
     expertise: 'What I Know Best',
     expertiseItems: [
-      '[PLACEHOLDER: Area of expertise 1]',
-      '[PLACEHOLDER: Area of expertise 2]',
-      '[PLACEHOLDER: Area of expertise 3]',
-      '[PLACEHOLDER: Area of expertise 4]',
+      'Reducing Production Cost — optimizing milling settings to minimize grain breakage and waste',
+      'Lowering Maintenance Cost — timely inspection, right-grade spare parts, and preventive care',
+      'Reducing Running Cost — improving power efficiency, belt tension, and smooth machine load',
+      'Preparing Different Varieties of Rice — adjusting shelling, whitening, and polishing for raw, steamed, and parboiled varieties',
     ],
     tips: {
       title: 'Practical Tips from the Field',
@@ -107,19 +107,19 @@ const en = {
       items: [
         {
           title: 'Check rubber rolls every day',
-          content: 'DRAFT: Run your hand along the rubber roll surface every morning before starting. If you feel flat spots or the surface feels harder in some places, the roll is wearing unevenly. Replace both rolls as a pair when diameter loss reaches 3mm. DRAFT — to be approved by consultant.',
+          content: 'Run your hand along the rubber roll surface every morning before starting. If you feel flat spots or the surface feels harder in some places, the roll is wearing unevenly. Replace both rolls as a pair when diameter loss reaches 3mm.',
         },
         {
           title: 'The right moisture in paddy matters',
-          content: 'DRAFT: Paddy at 13–14% moisture gives the best milling results. Too dry paddy breaks easily. Too wet paddy does not shell well and clogs machines. Use a moisture meter before milling. DRAFT — to be approved by consultant.',
+          content: 'Paddy at 13–14% moisture gives the best milling results. Too dry paddy breaks easily. Too wet paddy does not shell well and clogs machines. Use a moisture meter before milling.',
         },
         {
           title: 'Daily lubrication saves bearings',
-          content: 'DRAFT: Check bearing temperature by touch every day. A hot bearing is about to fail. Lubricate at the interval the machine maker recommends — not too much, not too little. Keep a simple maintenance log. DRAFT — to be approved by consultant.',
+          content: 'Check bearing temperature by touch every day. A hot bearing is about to fail. Lubricate at the interval the machine maker recommends — not too much, not too little. Keep a simple maintenance log.',
         },
         {
           title: 'Clean sieves prevent poor separation',
-          content: 'DRAFT: Blocked sieve mesh is one of the most common causes of poor cleaning and grading. Check and clean all sieves at least once a week. Use a soft brush, not a sharp tool that can damage the wire. DRAFT — to be approved by consultant.',
+          content: 'Blocked sieve mesh is one of the most common causes of poor cleaning and grading. Check and clean all sieves at least once a week. Use a soft brush, not a sharp tool that can damage the wire.',
         },
       ],
     },
@@ -161,7 +161,7 @@ const en = {
     tagline: 'Rice mill machinery consultation, repair guidance and spare parts.',
     links: 'Quick Links',
     contact: 'Contact',
-    copyright: '© [YEAR] [BUSINESS NAME]. All rights reserved.',
+    copyright: '© [YEAR] Shri Saibaba Trading Company. All rights reserved.',
     disclaimer: 'Technical content on this site is for guidance only. Always consult a qualified engineer for major repairs.',
   },
 }

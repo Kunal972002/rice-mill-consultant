@@ -1,12 +1,22 @@
 'use client'
 import { useLang } from '@/lib/lang'
 import { BUSINESS, SOCIAL } from '@/data/business'
-import { CheckCircle, ChevronDown, ChevronUp } from 'lucide-react'
-import { useState } from 'react'
+import { CheckCircle, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Quote } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 export default function AboutClient() {
   const { t, lang } = useLang()
   const [openTip, setOpenTip] = useState<number | null>(null)
+  const [activeReview, setActiveReview] = useState(0)
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+    const timer = setInterval(() => {
+      setActiveReview((prev) => (prev + 1) % 3)
+    }, 6500)
+    return () => clearInterval(timer)
+  }, [])
 
   return (
     <div>
@@ -15,14 +25,8 @@ export default function AboutClient() {
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-10">
           <div className="relative flex-shrink-0">
             <div className="w-48 h-48 md:w-64 md:h-64 rounded-[8px] bg-paddy-green-dark border-2 border-warm-husk shadow-md flex items-center justify-center overflow-hidden">
-              {/* Replace:
-                <Image src="/images/consultant.jpg" alt={BUSINESS.consultantName} width={256} height={256} className="object-cover" />
-              */}
               <span className="text-8xl" aria-hidden="true">👷</span>
             </div>
-            <span className="draft-notice absolute -bottom-3 left-0 right-0 text-center">
-              [PHOTO: {BUSINESS.consultantName}]
-            </span>
           </div>
           <div>
             <h1 className="text-white text-4xl md:text-5xl font-bold mb-2">
@@ -40,11 +44,8 @@ export default function AboutClient() {
         {/* Story */}
         <section className="mb-14" aria-label="Consultant's story">
           <h2 className="section-title mb-4">My Story</h2>
-          <div className="bg-rice-white rounded-2xl p-6 border border-gray-200 relative">
-            <span className="draft-notice absolute top-4 right-4">
-              DRAFT: to be written by consultant
-            </span>
-            <p className="text-charcoal leading-relaxed italic text-lg">
+          <div className="bg-rice-white rounded-[8px] p-6 border border-industrial-border relative">
+            <p className="text-charcoal leading-relaxed text-base md:text-lg">
               {t.about.story
                 .replace('[CONSULTANT NAME]', BUSINESS.consultantName)
                 .replace('[XX]', BUSINESS.experience)}
@@ -52,35 +53,29 @@ export default function AboutClient() {
           </div>
         </section>
 
-        {/* Timeline */}
-        <section className="mb-14" aria-label="Experience timeline">
-          <h2 className="section-title mb-6">Experience Timeline</h2>
-          <div className="relative">
-            <span className="draft-notice block mb-4">
-              [PLACEHOLDER: Add timeline milestones below — year and what you achieved]
+        {/* Expertise — Highlighted Section */}
+        <section
+          className="mb-14 bg-paddy-green text-white rounded-[8px] p-6 md:p-8 border-2 border-warm-husk shadow-md"
+          aria-label="Areas of expertise"
+        >
+          <div className="mb-6">
+            <span className="inline-block bg-warm-husk text-charcoal font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-[4px] mb-2">
+              Core Expertise
             </span>
-            {[
-              { year: '[YEAR]', event: '[PLACEHOLDER: First milestone or start of career]' },
-              { year: '[YEAR]', event: '[PLACEHOLDER: Second milestone — major project, learning, achievement]' },
-              { year: '[YEAR]', event: '[PLACEHOLDER: Third milestone]' },
-              { year: 'Today', event: `Serving rice mills across ${BUSINESS.areasServed.join(', ')}` },
-            ].map((item, i) => (
-              <div key={i} className="timeline-item">
-                <div className="font-bold text-golden-husk text-lg mb-1">{item.year}</div>
-                <div className="text-charcoal">{item.event}</div>
-              </div>
-            ))}
+            <h2 className="text-white text-2xl md:text-3xl font-bold">
+              {t.about.expertise}
+            </h2>
           </div>
-        </section>
-
-        {/* Expertise */}
-        <section className="mb-14" aria-label="Areas of expertise">
-          <h2 className="section-title mb-6">{t.about.expertise}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {t.about.expertiseItems.map((item, i) => (
-              <div key={i} className="flex items-start gap-3 p-4 bg-white rounded-xl border border-gray-100 shadow-sm">
-                <CheckCircle className="w-6 h-6 text-paddy-green flex-shrink-0 mt-0.5" aria-hidden="true" />
-                <span className="text-charcoal font-medium">{item}</span>
+              <div
+                key={i}
+                className="flex items-start gap-3 p-4 bg-white rounded-[8px] border border-warm-husk/60 shadow-sm"
+              >
+                <div className="w-8 h-8 rounded-[6px] bg-golden-husk text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <CheckCircle className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <span className="text-charcoal font-medium text-base leading-snug">{item}</span>
               </div>
             ))}
           </div>
@@ -90,9 +85,6 @@ export default function AboutClient() {
         <section className="mb-14" aria-label="Practical tips from the field">
           <h2 className="section-title mb-2">{t.about.tips.title}</h2>
           <p className="text-machine-steel mb-6">{t.about.tips.subtitle}</p>
-          <span className="draft-notice block mb-4">
-            DRAFT: All tips below require consultant review and approval before publishing
-          </span>
           <div className="flex flex-col gap-3">
             {t.about.tips.items.map((tip, i) => (
               <div key={i} className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
@@ -145,14 +137,162 @@ export default function AboutClient() {
           </div>
         </section>
 
-        {/* Testimonials — only shown when real testimonials are supplied */}
+        {/* Testimonials Carousel — Sample drafts ready for client names & photos */}
         <section aria-label="Customer testimonials">
-          <div className="bg-paddy-green/5 border-2 border-dashed border-paddy-green/20 rounded-2xl p-8 text-center">
-            <h2 className="section-title mb-3">Customer Words</h2>
-            <p className="draft-notice inline-block">
-              [PLACEHOLDER: Testimonials section will appear here when real testimonials with permission are provided]
+          <div className="mb-6">
+            <h2 className="section-title mb-1">
+              {lang === 'hi' ? 'ग्राहकों के शब्द' : lang === 'mr' ? 'ग्राहकांचे अभिप्राय' : 'Customer Words'}
+            </h2>
+            <p className="text-machine-steel text-sm">
+              {lang === 'hi'
+                ? 'राइस मिल मालिकों के अनुभव'
+                : lang === 'mr'
+                  ? 'राइस मिल मालकांचे अनुभव'
+                  : 'What rice mill owners say about working with us.'}
             </p>
           </div>
+
+          {(() => {
+            const reviews =
+              lang === 'hi'
+                ? [
+                    {
+                      name: '[ग्राहक का नाम 1]',
+                      role: '[राइस मिल का नाम], गोंदिया',
+                      image: '/images/testimonials/miller-1.jpg',
+                      quote:
+                        'हमारे शेलर में लगातार टूटे चावल की समस्या आ रही थी। श्री रोहित भालोटिया ने मिल में आकर रोल गैप और सही ग्रेड के रबर रोल की सलाह दी। कुछ ही घंटों में मिल फिर से सुचारू चलने लगी और दाने का नुकसान काफी कम हुआ।',
+                    },
+                    {
+                      name: '[ग्राहक का नाम 2]',
+                      role: '[राइस मिल का नाम], भंडारा',
+                      image: '/images/mill-real-4.jpg',
+                      quote:
+                        'जब पॉलिशर ज़्यादा गर्म हो रहा था और बिजली की खपत बढ़ रही थी, तब हमें एक फोन पर सही मार्गदर्शन मिला। उनकी समय पर जांच और सही स्पेयर पार्ट की सलाह से हमारा मेंटेनेंस खर्च और डाउनटाइम दोनों कम हुए।',
+                    },
+                    {
+                      name: '[ग्राहक का नाम 3]',
+                      role: '[राइस मिल का नाम], नागपुर',
+                      image: '/images/rice-farm.jpg',
+                      quote:
+                        'नई धान की किस्म के अनुसार मशीन की सेटिंग बदलने में उन्होंने पूरी मदद की। आज हमारी मिल कम रनिंग कॉस्ट में बेहतर क्वालिटी का चावल तैयार कर रही है।',
+                    },
+                  ]
+                : lang === 'mr'
+                  ? [
+                      {
+                        name: '[ग्राहकाचे नाव 1]',
+                        role: '[राइस मिलचे नाव], गोंदिया',
+                        image: '/images/testimonials/miller-1.jpg',
+                        quote:
+                          'आमच्या शेलरमध्ये सतत तुटक्या तांदळाची समस्या येत होती. श्री रोहित भालोटिया यांनी मिलला भेट देऊन रोल गॅप आणि योग्य ग्रेडच्या रबर रोलबद्दल मार्गदर्शन केले. काही तासांतच मिल सुरळीत सुरू झाली आणि धान्याचे नुकसान कमी झाले.',
+                      },
+                      {
+                        name: '[ग्राहकाचे नाव 2]',
+                        role: '[राइस मिलचे नाव], भंडारा',
+                        image: '/images/mill-real-4.jpg',
+                        quote:
+                          'पॉलिशर जास्त गरम होत होता आणि वीज खर्च वाढला होता, तेव्हा एका फोनवर योग्य सल्ला मिळाला. त्यांच्या मार्गदर्शनामुळे आमचा मेंटेनेंस खर्च आणि मिल बंद पडण्याचा वेळ दोन्ही वाचले.',
+                      },
+                      {
+                        name: '[ग्राहकाचे नाव 3]',
+                        role: '[राइस मिलचे नाव], नागपूर',
+                        image: '/images/rice-farm.jpg',
+                        quote:
+                          'धानाच्या वेगवेगळ्या जातीनुसार मशीनची सेटिंग जुळवून घेण्यासाठी त्यांनी मोलाची मदत केली. आज आमची मिल कमी चालू खर्चात चांगल्या दर्जाचा तांदूळ तयार करत आहे.',
+                      },
+                    ]
+                  : [
+                      {
+                        name: '[Client Name 1]',
+                        role: '[Rice Mill Name], Gondia',
+                        image: '/images/testimonials/miller-1.jpg',
+                        quote:
+                          'We were facing heavy rice breakage in our sheller line during peak season. Mr. Rohit Bhalotia inspected the roll gap, suggested the right rubber roll hardness, and got our mill running smoothly the same day without unnecessary part replacements.',
+                      },
+                      {
+                        name: '[Client Name 2]',
+                        role: '[Rice Mill Name], Bhandara',
+                        image: '/images/mill-real-4.jpg',
+                        quote:
+                          'Our polisher was overheating and power bills were climbing. His practical troubleshooting on belt tension, screen condition, and feed rate helped bring down both our maintenance and daily running costs.',
+                      },
+                      {
+                        name: '[Client Name 3]',
+                        role: '[Rice Mill Name], Nagpur',
+                        image: '/images/rice-farm.jpg',
+                        quote:
+                          'Whenever we switch between raw and steamed paddy varieties, his guidance on tuning the separator, whitener, and polisher keeps our grain quality consistent and output steady.',
+                      },
+                    ]
+
+            const current = reviews[activeReview] || reviews[0]
+
+            return (
+              <div className="bg-stone-neutral border border-industrial-border rounded-[8px] p-5 md:p-7 shadow-sm">
+                <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 items-center">
+                  {/* Sample Mill / Miller Visual */}
+                  <div className="aspect-[4/3] md:aspect-square w-full max-w-[220px] mx-auto rounded-[8px] overflow-hidden border-2 border-warm-husk bg-rice-white shadow-sm">
+                    <img
+                      src={current.image}
+                      alt={`${current.name} — ${current.role}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  {/* Quote & Author */}
+                  <div>
+                    <Quote className="w-7 h-7 text-golden-husk mb-3" aria-hidden="true" />
+                    <p className="text-charcoal text-base md:text-lg leading-relaxed mb-5">
+                      &ldquo;{current.quote}&rdquo;
+                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-industrial-border">
+                      <div>
+                        <div className="font-bold text-paddy-green text-base">{current.name}</div>
+                        <div className="text-sm text-machine-steel">{current.role}</div>
+                      </div>
+
+                      {/* Carousel Controls */}
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setActiveReview((prev) => (prev - 1 + reviews.length) % reviews.length)}
+                          className="w-9 h-9 rounded-[6px] bg-white hover:bg-paddy-green hover:text-white text-paddy-green border border-industrial-border flex items-center justify-center transition-colors cursor-pointer"
+                          aria-label="Previous testimonial"
+                        >
+                          <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                        </button>
+
+                        <div className="flex items-center gap-1.5 px-1">
+                          {reviews.map((_, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() => setActiveReview(idx)}
+                              className={`h-2 rounded-full transition-all cursor-pointer ${
+                                idx === activeReview ? 'w-6 bg-golden-husk' : 'w-2 bg-industrial-border hover:bg-paddy-green/50'
+                              }`}
+                              aria-label={`Show testimonial ${idx + 1}`}
+                              aria-current={idx === activeReview ? 'true' : undefined}
+                            />
+                          ))}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => setActiveReview((prev) => (prev + 1) % reviews.length)}
+                          className="w-9 h-9 rounded-[6px] bg-white hover:bg-paddy-green hover:text-white text-paddy-green border border-industrial-border flex items-center justify-center transition-colors cursor-pointer"
+                          aria-label="Next testimonial"
+                        >
+                          <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          })()}
         </section>
       </div>
     </div>

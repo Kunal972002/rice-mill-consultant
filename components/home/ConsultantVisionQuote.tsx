@@ -8,8 +8,8 @@ const VISION_COPY = {
   en: {
     eyebrow: 'Vision & Commitment',
     quote:
-      '"My goal is simple: every rice mill in Gondia, Bhandara, Nagpur, and across Vidarbha should run smoothly without sudden breakdowns or unnecessary grain loss. Whether it is a worn rubber roll, a machine setting issue, or choosing the right equipment, I believe in honest, practical guidance that saves your time and protects your grain quality."',
-    attributionRole: 'Rice Mill Machinery Consultant · Gondia, Bhandara, Nagpur & Vidarbha',
+      '"My goal is simple: every rice mill in Gondia, Bhandara, Nagpur, Vidarbha, and across Maharashtra should run smoothly without sudden breakdowns or unnecessary grain loss. Whether it is a worn rubber roll, a machine setting issue, or choosing the right equipment, I believe in honest, practical guidance that saves your time and protects your grain quality."',
+    attributionRole: 'Rice Mill Machinery Consultant · 30 Years Experience · Across Maharashtra',
     pillarsTitle: 'What We Serve',
     pillars: [
       {
@@ -33,7 +33,7 @@ const VISION_COPY = {
     eyebrow: 'दृष्टिकोण और सेवा संकल्प',
     quote:
       '"मेरा उद्देश्य सीधा है: गोंदिया, भंडारा, नागपुर और पूरे विदर्भ की हर राइस मिल बिना अचानक रुकावट और अनावश्यक दाने के नुकसान के सुचारू रूप से चले। चाहे घिसा रबर रोल हो, मशीन सेटिंग की समस्या हो या सही मशीन चुननी हो — मैं ईमानदार और व्यावहारिक सलाह में विश्वास रखता हूँ।"',
-    attributionRole: 'राइस मिल मशीनरी कंसल्टेंट · गोंदिया, भंडारा, नागपुर और विदर्भ',
+    attributionRole: 'राइस मिल मशीनरी कंसल्टेंट · 30 वर्षों का अनुभव · संपूर्ण महाराष्ट्र',
     pillarsTitle: 'हमारी प्रमुख सेवाएं',
     pillars: [
       {
@@ -57,7 +57,7 @@ const VISION_COPY = {
     eyebrow: 'दृष्टिकोन आणि सेवा वचनबद्धता',
     quote:
       '"माझा उद्देश सोपा आहे: गोंदिया, भंडारा, नागपूर आणि संपूर्ण विदर्भातील प्रत्येक राइस मिल अचानक बंद न पडता आणि तांदळाचे नुकसान न होता सुरळीत चालावी. झिजलेला रबर रोल असो, मशीन सेटिंगची अडचण असो किंवा योग्य मशीन निवडायची असो — मी प्रामाणिक आणि व्यावहारिक मार्गदर्शनावर विश्वास ठेवतो."',
-    attributionRole: 'राइस मिल मशीनरी सल्लागार · गोंदिया, भंडारा, नागपूर आणि विदर्भ',
+    attributionRole: 'राइस मिल मशीनरी सल्लागार · ३० वर्षांचा अनुभव · संपूर्ण महाराष्ट्र',
     pillarsTitle: 'आम्ही काय सेवा देतो',
     pillars: [
       {
@@ -113,9 +113,6 @@ export default function ConsultantVisionQuote() {
             </span>
             <span className="text-sm text-machine-steel">
               {copy.attributionRole}
-            </span>
-            <span className="draft-notice mt-2">
-              DRAFT: to be approved by consultant
             </span>
           </div>
         </div>
