@@ -16,7 +16,7 @@ export const BUSINESS = {
   mapsLink: 'https://www.google.com/maps/search/?api=1&query=Manohar+Chowk,+Agrawal+Complex,+Fulchur+Tola+Rd,+Gondia,+Maharashtra+441601',
   workingHours: 'Mon–Sat: 10:00 AM – 8:00 PM | Sun: 10:00 AM – 2:00 PM',
   areasServed: ['Gondia', 'Bhandara', 'Nagpur', 'Vidarbha', 'Across Maharashtra'],
-  logoFile: null,           // set to '/images/logo.png' once uploaded
+  logoFile: '/images/logo.png',
 }
 
 export const SOCIAL = {

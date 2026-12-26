@@ -4,7 +4,6 @@ import { usePathname } from 'next/navigation'
 import { useLang } from '@/lib/lang'
 import { Phone, MessageCircle } from 'lucide-react'
 import { BUSINESS, SOCIAL } from '@/data/business'
-import MillLogo from '@/components/ui/MillLogo'
 
 export default function Header() {
   const { t, lang, setLang } = useLang()
@@ -64,7 +63,13 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between">
         {/* Logo / Business name */}
         <Link href="/" className="flex items-center gap-3 group" aria-label="Home">
-          <MillLogo variant="light" className="w-10 h-10 flex-shrink-0" />
+          <div className="bg-white rounded-[6px] px-2 py-1 flex items-center justify-center flex-shrink-0 shadow-sm">
+            <img
+              src={BUSINESS.logoFile || '/images/logo.png'}
+              alt={`${BUSINESS.name} logo`}
+              className="h-8 w-auto object-contain"
+            />
+          </div>
           <div>
             <div className="text-white font-bold text-base sm:text-lg leading-tight group-hover:text-warm-husk transition-colors">
               {BUSINESS.name === '[BUSINESS NAME]' ? 'Rice Mill Consultant' : BUSINESS.name}

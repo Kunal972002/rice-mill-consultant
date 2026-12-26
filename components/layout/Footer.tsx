@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { useLang } from '@/lib/lang'
 import { BUSINESS, SOCIAL } from '@/data/business'
 import { Phone, MessageCircle, Mail, MapPin, Clock } from 'lucide-react'
-import MillLogo from '@/components/ui/MillLogo'
 
 export default function Footer() {
   const { t } = useLang()
@@ -15,7 +14,13 @@ export default function Footer() {
         {/* Brand */}
         <div>
           <div className="flex items-center gap-3 mb-3">
-            <MillLogo className="w-10 h-10 flex-shrink-0" />
+            <div className="bg-white rounded-[6px] px-2 py-1 flex items-center justify-center flex-shrink-0">
+              <img
+                src={BUSINESS.logoFile || '/images/logo.png'}
+                alt={`${BUSINESS.name} logo`}
+                className="h-8 w-auto object-contain"
+              />
+            </div>
             <span className="font-bold text-xl">{BUSINESS.name}</span>
           </div>
           <p className="text-white/80 mb-4">{t.footer.tagline}</p>
