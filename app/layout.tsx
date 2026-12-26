@@ -38,6 +38,10 @@ export const metadata: Metadata = {
     'geo.region': 'IN-MH',
     'geo.placename': 'Vidarbha, Gondia, Bhandara, Nagpur',
   },
+  icons: {
+    icon: '/images/logo.png',
+    apple: '/images/logo.png',
+  },
   robots: {
     index: true,
     follow: true,
