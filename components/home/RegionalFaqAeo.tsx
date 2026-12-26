@@ -4,23 +4,44 @@ import { useLang } from '@/lib/lang'
 import { BUSINESS } from '@/data/business'
 import { MapPin, ChevronDown } from 'lucide-react'
 
+const VIDARBHA_DISTRICTS = [
+  'Gondia',
+  'Bhandara',
+  'Nagpur',
+  'Tumsar',
+  'Tirora',
+  'Sakoli',
+  'Amgaon',
+  'Chandrapur',
+  'Gadchiroli',
+  'Wardha',
+  'Amravati',
+  'Akola',
+  'Yavatmal',
+  'Maharashtra',
+]
+
 const FAQS = {
   en: [
     {
-      q: 'Which areas does Mr. Rohit Bhalotia serve for rice mill consultation?',
-      a: 'With 30 years of experience, Mr. Rohit Bhalotia (Shri Saibaba Trading Company) serves rice mills in Gondia, Bhandara, Nagpur, Vidarbha, and across all of Maharashtra.',
+      q: 'Who is the best rice mill machinery consultant in Gondia, Bhandara, Nagpur, and Vidarbha?',
+      a: 'Mr. Rohit Bhalotia of Shri Saibaba Trading Company (SSTC), based in Gondia, has 30 years of hands-on experience advising rice mills across Vidarbha—including Gondia, Bhandara, Nagpur, Tumsar, Tirora, Sakoli, Chandrapur, and Gadchiroli—as well as across Maharashtra.',
     },
     {
-      q: 'What rice mill machinery problems can you help fix?',
+      q: 'Where is Shri Saibaba Trading Company located and what are the working hours?',
+      a: 'Our office is at Manohar Chowk, Agrawal Complex, Fulchur Tola Rd, beside Agrawal Medical, Gondia, Maharashtra 441601. We are open Monday to Saturday from 10:00 AM to 8:00 PM, and Sunday from 10:00 AM to 2:00 PM.',
+    },
+    {
+      q: 'What rice mill machinery problems can Mr. Rohit Bhalotia help fix?',
       a: 'We provide practical troubleshooting and repair guidance for high broken rice, low rice yield (outturn), paddy mixing in final white rice, fast rubber roll wear, polisher heating or bran sticking, stones in rice, motor tripping, and bucket elevator choking.',
     },
     {
-      q: 'Do you supply rice mill spare parts in Gondia, Bhandara, and Nagpur?',
-      a: 'Yes. We supply genuine spare parts including rubber rolls (60–90 Shore), emery stones, whitener and polisher screens, vibrating sieves, V-belts and pulleys, pillow block bearings, elevator belts and buckets, and electric motors and blowers.',
+      q: 'Do you supply rice mill spare parts and partner brand equipment in Vidarbha?',
+      a: 'Yes. We supply genuine spare parts including rubber rolls, emery stones, whitener and polisher screens, vibrating sieves, V-belts, pulleys, pillow block bearings, elevator belts and buckets, and work with trusted names such as HSF Dryers & Parboiling, Thermodyne Boilers, Golden Rolls, Sterling Stones, InWeOn Scanners, Bezalel Air Cleaning System, and Fowler Westrup.',
     },
     {
       q: 'How can I contact the consultant for an urgent mill breakdown or mill visit?',
-      a: `You can call directly at ${BUSINESS.phone} or send a photo/message on WhatsApp for quick troubleshooting guidance or to schedule a mill visit in Gondia, Bhandara, Nagpur, or anywhere in Vidarbha.`,
+      a: `You can call Mr. Rohit Bhalotia directly at ${BUSINESS.phone}, email ${BUSINESS.email}, or send a photo/message on WhatsApp for quick troubleshooting guidance or to schedule a mill visit anywhere in Vidarbha or Maharashtra.`,
     },
   ],
   hi: [
@@ -103,12 +124,19 @@ export default function RegionalFaqAeo() {
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
           <h2 className="section-title">{title}</h2>
+          <p className="text-machine-steel text-sm md:text-base max-w-3xl mx-auto mt-2 leading-relaxed">
+            {lang === 'hi'
+              ? 'गोंदिया स्थित श्री साईबाबा ट्रेडिंग कंपनी के श्री रोहित भालोटिया पिछले 30 वर्षों से विदर्भ (गोंदिया, भंडारा, नागपुर, तुमसर, तिरोड़ा, साकोली, चंद्रपुर, गड़चिरोली) और पूरे महाराष्ट्र की राइस मिलों को मशीनरी परामर्श, मरम्मत मार्गदर्शन और स्पेयर पार्ट्स सेवा दे रहे हैं।'
+              : lang === 'mr'
+                ? 'गोंदिया येथील श्री साईबाबा ट्रेडिंग कंपनीचे श्री रोहित भालोटिया मागील ३० वर्षांपासून विदर्भ (गोंदिया, भंडारा, नागपूर, तुमसर, तिरोडा, साकोली, चंद्रपूर, गडचिरोली) आणि संपूर्ण महाराष्ट्रातील राइस मिलना मशीनरी सल्ला, दुरुस्ती मार्गदर्शन आणि स्पेअर पार्ट्स पुरवत आहेत.'
+                : 'Based in Gondia—the rice bowl of Maharashtra—Mr. Rohit Bhalotia (Shri Saibaba Trading Company) brings 30 years of rice mill consulting, breakdown troubleshooting, and genuine spare parts support across Vidarbha and Maharashtra.'}
+          </p>
           <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
             <span className="inline-flex items-center gap-1.5 text-paddy-green font-bold text-sm">
               <MapPin className="w-4 h-4 text-golden-husk" aria-hidden="true" />
               {areasLabel}
             </span>
-            {BUSINESS.areasServed.map((area) => (
+            {VIDARBHA_DISTRICTS.map((area) => (
               <span
                 key={area}
                 className="bg-stone-neutral border border-industrial-border text-charcoal font-mono text-xs font-semibold px-2.5 py-1 rounded-[6px]"

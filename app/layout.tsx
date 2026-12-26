@@ -6,37 +6,68 @@ import Footer from '@/components/layout/Footer'
 import MobileBottomNav from '@/components/layout/MobileBottomNav'
 import { BUSINESS } from '@/data/business'
 
+const SITE_URL = 'https://www.shrisaibabatradingcompany.com'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: `${BUSINESS.name} | Rice Mill Consultant in Vidarbha (Gondia, Bhandara, Nagpur)`,
-    template: `%s | ${BUSINESS.name} — Vidarbha`,
+    default: 'Shri Saibaba Trading Company | Mr. Rohit Bhalotia — Rice Mill Consultant in Vidarbha',
+    template: '%s | Shri Saibaba Trading Company — Vidarbha',
   },
-  description: `${BUSINESS.consultantName} — Rice Mill Machinery Consultant with 30 years of experience. Serving across Maharashtra with a focus on Vidarbha (Gondia, Bhandara, Nagpur, Tumsar, Tirora, Sakoli, Gadchiroli, Chandrapur). Call ${BUSINESS.phone}.`,
+  description:
+    'Mr. Rohit Bhalotia (Shri Saibaba Trading Company, Gondia) — Rice Mill Machinery Consultant with 30 years of experience. Serving rice mills across Vidarbha (Gondia, Bhandara, Nagpur, Tumsar, Tirora, Sakoli, Chandrapur, Gadchiroli, Wardha, Amravati) & Maharashtra. Call +91 93268 12355.',
   keywords: [
     'rice mill consultant Vidarbha',
+    'rice mill Gondia',
     'rice mill consultant Gondia',
     'rice mill consultant Bhandara',
     'rice mill consultant Nagpur',
     'rice mill machinery Vidarbha',
     'rice mill spare parts Vidarbha',
-    'rice mill repair Gondia Bhandara',
+    'rice mill repair Gondia',
+    'rice mill Tumsar Tirora Sakoli Amgaon',
+    'rice mill Chandrapur Gadchiroli Wardha',
+    'rice mill Amravati Akola Yavatmal',
     'rubber roll sheller Vidarbha',
     'emery stone rice mill Vidarbha',
-    'paddy separator repair Bhandara Gondia',
+    'paddy separator repair Vidarbha',
+    'parboiling dryer boiler rice mill Vidarbha',
     'Shri Saibaba Trading Company',
+    'SSTC Gondia',
     'Mr. Rohit Bhalotia',
+    'Rohit Bhalotia rice mill',
     'rice mill consultant Maharashtra',
   ],
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    siteName: BUSINESS.name,
-    title: `${BUSINESS.name} | Rice Mill Consultant in Vidarbha`,
-    description: `30 years of rice mill machinery expertise by ${BUSINESS.consultantName}. Serving across Maharashtra, specialized in Vidarbha (Gondia, Bhandara, Nagpur).`,
+    url: SITE_URL,
+    siteName: 'Shri Saibaba Trading Company',
+    title: 'Shri Saibaba Trading Company | Mr. Rohit Bhalotia — Rice Mill Consultant in Vidarbha',
+    description:
+      '30 years of rice mill machinery expertise by Mr. Rohit Bhalotia. Troubleshooting, genuine spare parts & plant guidance across Vidarbha (Gondia, Bhandara, Nagpur) & Maharashtra. Call +91 93268 12355.',
+    images: [
+      {
+        url: '/images/mill-real-5.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Shri Saibaba Trading Company — Rice Mill Machinery Consultant in Vidarbha',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Shri Saibaba Trading Company | Mr. Rohit Bhalotia — Rice Mill Consultant in Vidarbha',
+    description:
+      '30 years of rice mill machinery consultation, repair guidance & genuine spare parts across Vidarbha & Maharashtra.',
+    images: ['/images/mill-real-5.jpg'],
   },
   other: {
     'geo.region': 'IN-MH',
-    'geo.placename': 'Vidarbha, Gondia, Bhandara, Nagpur',
+    'geo.placename': 'Gondia, Bhandara, Nagpur, Vidarbha, Maharashtra',
   },
   icons: {
     icon: '/images/logo.png',
@@ -87,8 +118,23 @@ export default function RootLayout({
                 postalCode: '441601',
                 addressCountry: 'IN',
               },
-              url: 'https://[YOUR-DOMAIN].com',
-              openingHours: BUSINESS.workingHours,
+              url: SITE_URL,
+              image: `${SITE_URL}/images/mill-real-5.jpg`,
+              logo: `${SITE_URL}/images/logo.png`,
+              openingHoursSpecification: [
+                {
+                  '@type': 'OpeningHoursSpecification',
+                  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                  opens: '10:00',
+                  closes: '20:00',
+                },
+                {
+                  '@type': 'OpeningHoursSpecification',
+                  dayOfWeek: ['Sunday'],
+                  opens: '10:00',
+                  closes: '14:00',
+                },
+              ],
               areaServed: [
                 { '@type': 'AdministrativeArea', name: 'Vidarbha' },
                 { '@type': 'City', name: 'Gondia' },
@@ -100,6 +146,10 @@ export default function RootLayout({
                 { '@type': 'City', name: 'Amgaon' },
                 { '@type': 'City', name: 'Chandrapur' },
                 { '@type': 'City', name: 'Gadchiroli' },
+                { '@type': 'City', name: 'Wardha' },
+                { '@type': 'City', name: 'Amravati' },
+                { '@type': 'City', name: 'Akola' },
+                { '@type': 'City', name: 'Yavatmal' },
                 { '@type': 'State', name: 'Maharashtra' },
               ],
               knowsAbout: [

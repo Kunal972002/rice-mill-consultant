@@ -2,8 +2,10 @@ import type { Metadata } from 'next'
 import ContactClient from '@/components/contact/ContactClient'
 
 export const metadata: Metadata = {
-  title: 'Contact — Gondia, Bhandara, Nagpur & Vidarbha',
-  description: 'Call +91 93268 12355, WhatsApp or message Mr. Rohit Bhalotia for rice mill machinery help and spare parts in Gondia, Bhandara, Nagpur and Vidarbha.',
+  title: 'Contact Shri Saibaba Trading Company — Gondia, Vidarbha',
+  description:
+    'Visit Manohar Chowk, Agrawal Complex, Fulchur Tola Rd, Gondia 441601 or call Mr. Rohit Bhalotia at +91 93268 12355 for rice mill machinery repair, spare parts & consulting across Vidarbha & Maharashtra.',
+  alternates: { canonical: '/contact/' },
 }
 
 export default function ContactPage() {

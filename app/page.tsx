@@ -10,8 +10,10 @@ import RegionalFaqAeo from '@/components/home/RegionalFaqAeo'
 import FinalCTA from '@/components/home/FinalCTA'
 
 export const metadata: Metadata = {
-  title: 'Rice Mill Machinery Consultant in Vidarbha | Mr. Rohit Bhalotia — Shri Saibaba Trading Company',
-  description: '30 years of rice mill machinery expertise by Mr. Rohit Bhalotia (Shri Saibaba Trading Company). Serving across Maharashtra with dedicated SEO focus on Vidarbha (Gondia, Bhandara, Nagpur). Call +91 93268 12355.',
+  title: 'Shri Saibaba Trading Company | Mr. Rohit Bhalotia — Rice Mill Consultant in Vidarbha',
+  description:
+    'Mr. Rohit Bhalotia (Shri Saibaba Trading Company, Gondia) — 30 years of rice mill machinery expertise across Vidarbha (Gondia, Bhandara, Nagpur, Tumsar, Tirora, Sakoli, Chandrapur, Gadchiroli) & Maharashtra. Repair guidance, spare parts & plant solutions. Call +91 93268 12355.',
+  alternates: { canonical: '/' },
 }
 
 export default function HomePage() {
